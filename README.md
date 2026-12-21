@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer Portfolio
 
-## Getting Started
+A dark-first, interactive developer portfolio built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lenis**, and **GSAP ScrollTrigger**.
 
-First, run the development server:
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint        # ESLint
+npm run typecheck   # TypeScript check
+npm run build       # Production build
+npm start           # Serve production build locally
+```
 
-## Learn More
+## Editing Content & Theme
 
-To learn more about Next.js, take a look at the following resources:
+All personal copy, projects, services, process steps, resume entries, and FAQ items live in `data/` so you do not need to touch UI components:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `data/profile.ts` — Name, hero lines, intro pillars, tech stack, about bio, contact links, and SEO metadata (`seo.siteUrl` should be updated to your production domain).
+- `data/projects.ts` — Four case studies driving both the Selected Work cards and `/work/[slug]` pages.
+- `data/services.ts` — Four service cards.
+- `data/process.ts` — Four process steps (`Discover`, `Design`, `Build`, `Launch`).
+- `data/experience.ts` — Three experience/resume rows.
+- `data/faq.ts` — Four FAQ accordion items.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Portraits & Images
 
-## Deploy on Vercel
+Replace the placeholder files in `public/images/` with your real photos:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `public/images/portrait-formal.jpg` — Square circular portrait in the Hero (`72px`).
+- `public/images/portrait-casual.jpg` — Portrait in the About section (`4:5` aspect ratio).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Swapping the Accent Color
+
+In `app/globals.css`, update the single `--accent` CSS variable in `:root` (for example `#818CF8`, `#22D3A5`, `#F59E0B`, or `#38BDF8`). Light-mode text contrast (`--accent-ink`) derives automatically from `--accent`.
+
+## Deploy to Vercel
+
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the project in [Vercel](https://vercel.com/new) (Next.js preset is detected automatically).
+3. Update `profile.seo.siteUrl` in `data/profile.ts` to your deployed domain so `sitemap.xml`, `robots.txt`, and Open Graph URLs resolve accurately.
+4. Deploy.
